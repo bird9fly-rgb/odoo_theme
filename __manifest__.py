@@ -20,16 +20,16 @@ MHRM Theme 2026
     'author': 'Claude Code Agent',
     'website': 'https://github.com',
     'license': 'LGPL-3',
-    'depends': ['web', 'mhrm'],
+    'depends': ['web'],
     'data': [
     ],
     'assets': {
         'web.assets_backend': [
-            'mhrm_theme_2026/static/src/scss/primary_variables.scss',
-            'mhrm_theme_2026/static/src/scss/backend_styles.scss',
-            'mhrm_theme_2026/static/src/css/tailwind_custom.css',
-            'mhrm_theme_2026/static/src/js/components/*.js',
-            'mhrm_theme_2026/static/src/xml/*.xml',
+            'odoo_theme/static/src/scss/primary_variables.scss',
+            'odoo_theme/static/src/scss/backend_styles.scss',
+            'odoo_theme/static/src/css/tailwind_custom.css',
+            'odoo_theme/static/src/js/components/*.js',
+            'odoo_theme/static/src/xml/*.xml',
         ],
     },
     'installable': True,

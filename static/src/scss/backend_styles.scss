@@ -1,60 +1,100 @@
 /* Glassmorphism Effects */
-.o_main_navbar, .o_form_view, .modal-content, .o_content {
+.o_main_navbar,
+.o_form_view,
+.modal-content,
+.o_content {
     background-color: $o-view-background-color !important;
     backdrop-filter: var(--backdrop-blur);
     border: var(--glass-border);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--glass-shadow);
 }
 
 /* Bento Grid Cards */
-.o_kanban_record, .card {
-    background-color: rgba(40, 40, 40, 0.6) !important;
+.o_kanban_record,
+.o_kanban_view .card {
+    background-color: var(--card-bg) !important;
     border-radius: $o-card-border-radius !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--card-border) !important;
     backdrop-filter: blur(5px);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        box-shadow: var(--card-hover-shadow);
         border-color: var(--brand-accent) !important;
     }
 }
 
-/* Inputs */
-.o_input, .form-control {
-    background-color: rgba(0, 0, 0, 0.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #fff !important;
+/* Inputs with better specificity */
+.o_form_view .o_input,
+.o_form_view .form-control,
+.o_list_view .o_input,
+.modal .form-control {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--input-text) !important;
     border-radius: 8px !important;
 
     &:focus {
-        background-color: rgba(0, 0, 0, 0.4) !important;
+        background-color: var(--input-bg-focus) !important;
         border-color: var(--brand-accent) !important;
-        box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.2) !important;
+        box-shadow: var(--input-focus-shadow) !important;
+        outline: none;
     }
 }
 
-/* Buttons */
-.btn-primary {
+/* Buttons - More specific selectors to reduce !important */
+.o_form_view .btn-primary,
+.o_list_view .btn-primary,
+.modal .btn-primary,
+.o_control_panel .btn-primary {
     background-color: var(--brand-accent) !important;
     border-color: var(--brand-accent) !important;
-    color: #000 !important;
+    color: var(--btn-text) !important;
     font-weight: bold;
-    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+    box-shadow: var(--btn-shadow);
 
-    &:hover {
+    &:hover,
+    &:focus {
+        background-color: var(--brand-accent) !important;
         filter: brightness(1.1);
-        box-shadow: 0 6px 20px rgba(0, 188, 212, 0.5);
+        box-shadow: var(--btn-shadow-hover);
     }
 }
 
-/* Text Colors */
-.text-muted {
-    color: rgba(255, 255, 255, 0.5) !important;
+/* Text Colors - Scoped to Odoo contexts */
+.o_form_view .text-muted,
+.o_list_view .text-muted,
+.o_kanban_view .text-muted {
+    color: var(--text-muted) !important;
 }
 
-/* Navbar */
+/* Navbar - Already specific enough */
 .o_main_navbar {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-bottom: 1px solid var(--navbar-border) !important;
+}
+
+/* Additional Odoo-specific refinements */
+.o_form_sheet,
+.o_form_sheet_bg {
+    background-color: transparent;
+    backdrop-filter: var(--backdrop-blur);
+}
+
+/* List view enhancements */
+.o_list_view .o_data_row:hover {
+    background-color: var(--card-bg);
+}
+
+/* Modal refinements */
+.modal-content {
+    border-radius: $border-radius;
+}
+
+/* Dropdown with glassmorphism */
+.dropdown-menu {
+    background-color: $dropdown-bg;
+    backdrop-filter: var(--backdrop-blur);
+    border: var(--glass-border);
+    border-radius: 10px;
 }
