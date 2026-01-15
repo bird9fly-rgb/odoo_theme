@@ -12,7 +12,12 @@ export class RottingRecordWidget extends Component {
                     ⚠️ Needs Attention
                 </span>
                 <span class="text-xs text-gray-400">
-                    Updated: <t t-esc="daysSinceUpdate"/> days ago
+                    <t t-if="daysSinceUpdate !== null">
+                        Updated: <t t-esc="daysSinceUpdate"/> days ago
+                    </t>
+                    <t t-else="">
+                        Updated: Unknown
+                    </t>
                 </span>
             </div>
         </div>
@@ -23,19 +28,45 @@ export class RottingRecordWidget extends Component {
     };
 
     get isRotting() {
-        return this.daysSinceUpdate > 5; // Поріг "застою" - 5 днів
+        const days = this.daysSinceUpdate;
+        return days !== null && days > 5; // Поріг "застою" - 5 днів
     }
 
     get daysSinceUpdate() {
-        // Отримуємо дату оновлення з запису (write_date)
-        // Припускаємо, що поле write_date є у view
-        const lastUpdateStr = this.props.record.data.write_date;
-        if (!lastUpdateStr) return 0;
-        
-        const lastUpdate = new Date(lastUpdateStr);
-        const now = new Date();
-        const diffTime = Math.abs(now - lastUpdate);
-        return Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+        try {
+            // Отримуємо дату оновлення з запису (write_date)
+            // Припускаємо, що поле write_date є у view
+            if (!this.props.record || !this.props.record.data) {
+                return null;
+            }
+
+            const lastUpdateStr = this.props.record.data.write_date;
+            if (!lastUpdateStr) {
+                return null; // Return null instead of 0 to indicate missing data
+            }
+
+            const lastUpdate = new Date(lastUpdateStr);
+
+            // Validate the date is valid
+            if (isNaN(lastUpdate.getTime())) {
+                console.warn(`Invalid date format in rotting widget: ${lastUpdateStr}`);
+                return null;
+            }
+
+            const now = new Date();
+            const diffTime = now - lastUpdate; // Removed unnecessary Math.abs()
+
+            // Handle future dates gracefully
+            if (diffTime < 0) {
+                console.warn(`Future date detected in rotting widget: ${lastUpdateStr}`);
+                return 0;
+            }
+
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        } catch (error) {
+            console.error('Error calculating days since update:', error);
+            return null;
+        }
     }
 }
 

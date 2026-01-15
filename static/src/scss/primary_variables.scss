@@ -13,8 +13,36 @@ $dropdown-bg: rgba(45, 45, 45, 0.85);
 
 /* Динамічні акценти (CSS змінні для персоналізації) */
 :root {
+    /* Glass effects */
     --glass-border: 1px solid rgba(255, 255, 255, 0.08);
     --backdrop-blur: blur(10px);
+    --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+    /* Brand colors */
     --brand-accent: #00bcd4; /* Може бути змінено користувачем */
+    --brand-accent-rgb: 0, 188, 212; /* RGB values for transparency */
     --o-community-color: #00bcd4; /* Перевизначення Odoo кольору */
+
+    /* Card colors */
+    --card-bg: rgba(40, 40, 40, 0.6);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --card-hover-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+    /* Input colors */
+    --input-bg: rgba(0, 0, 0, 0.2);
+    --input-bg-focus: rgba(0, 0, 0, 0.4);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-text: #ffffff;
+    --input-focus-shadow: 0 0 0 2px rgba(var(--brand-accent-rgb), 0.2);
+
+    /* Button colors */
+    --btn-text: #000000;
+    --btn-shadow: 0 4px 15px rgba(var(--brand-accent-rgb), 0.3);
+    --btn-shadow-hover: 0 6px 20px rgba(var(--brand-accent-rgb), 0.5);
+
+    /* Text colors */
+    --text-muted: rgba(255, 255, 255, 0.5);
+
+    /* Border colors */
+    --navbar-border: rgba(255, 255, 255, 0.05);
 }
