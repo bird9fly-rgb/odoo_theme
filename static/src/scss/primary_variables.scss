@@ -1,0 +1,20 @@
+/* Bento UI: Округлення блоків */
+$border-radius: 15px;
+$o-card-border-radius: 15px;
+$btn-border-radius: 10px;
+
+/* Native Dark Mode (Стандарт 2026) */
+$body-bg: #121212; /* Глибокий темний */
+$body-color: #e0e0e0;
+
+/* Glassmorphism: Напівпрозорість для панелей */
+$o-view-background-color: rgba(30, 30, 30, 0.7);
+$dropdown-bg: rgba(45, 45, 45, 0.85);
+
+/* Динамічні акценти (CSS змінні для персоналізації) */
+:root {
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --backdrop-blur: blur(10px);
+    --brand-accent: #00bcd4; /* Може бути змінено користувачем */
+    --o-community-color: #00bcd4; /* Перевизначення Odoo кольору */
+}

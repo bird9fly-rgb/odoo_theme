@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Mobile toolbar is disabled due to incompatibility with Odoo 19 view structure.
+        The original xpath could not locate the 'o_form_statusbar' element.
+    -->
+</templates>
