@@ -1,7 +1,231 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <!--
-        Mobile toolbar is disabled due to incompatibility with Odoo 19 view structure.
-        The original xpath could not locate the 'o_form_statusbar' element.
+        MHRM Theme 2026 - Mobile-First Enhancements
+        Provides optimized UX for mobile and tablet devices
     -->
+
+    <!-- Mobile Quick Actions Floating Button -->
+    <t t-name="mhrm_theme.MobileQuickActions" owl="1">
+        <div class="o_mobile_quick_actions md:hidden fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
+            <!-- Glass panel background -->
+            <div class="glass-panel p-3 shadow-2xl">
+                <div class="flex items-center justify-around gap-2">
+                    <!-- Home/Dashboard -->
+                    <button class="flex flex-col items-center gap-1 p-2 rounded-lg transition-all hover:bg-white/10"
+                            onclick="window.location.href='/web'">
+                        <span class="text-xl">🏠</span>
+                        <span class="text-xs text-gray-400">Home</span>
+                    </button>
+
+                    <!-- Search -->
+                    <button class="flex flex-col items-center gap-1 p-2 rounded-lg transition-all hover:bg-white/10"
+                            onclick="document.querySelector('.o_searchview_input')?.focus()">
+                        <span class="text-xl">🔍</span>
+                        <span class="text-xs text-gray-400">Search</span>
+                    </button>
+
+                    <!-- Create (Primary Action) -->
+                    <button class="flex flex-col items-center gap-1 p-3 rounded-full bg-accent transition-all hover:scale-110 shadow-lg">
+                        <span class="text-2xl">➕</span>
+                    </button>
+
+                    <!-- Menu -->
+                    <button class="flex flex-col items-center gap-1 p-2 rounded-lg transition-all hover:bg-white/10"
+                            onclick="document.querySelector('.o_menu_toggle')?.click()">
+                        <span class="text-xl">☰</span>
+                        <span class="text-xs text-gray-400">Menu</span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <button class="flex flex-col items-center gap-1 p-2 rounded-lg transition-all hover:bg-white/10"
+                            onclick="document.querySelector('.o_user_menu')?.click()">
+                        <span class="text-xl">👤</span>
+                        <span class="text-xs text-gray-400">Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Enhanced Mobile Form View Header -->
+    <t t-name="mhrm_theme.MobileFormHeader" owl="1">
+        <div class="o_mobile_form_header md:hidden glass-panel-light p-3 mb-3 rounded-xl">
+            <div class="flex items-center justify-between">
+                <!-- Back Button -->
+                <button class="btn btn-icon text-gray-400 hover:text-white transition">
+                    <span class="text-xl">←</span>
+                </button>
+
+                <!-- Title -->
+                <h1 class="text-base font-semibold truncate flex-1 mx-3 text-white">
+                    Record Title
+                </h1>
+
+                <!-- Actions Menu -->
+                <button class="btn btn-icon text-gray-400 hover:text-white transition">
+                    <span class="text-xl">⋮</span>
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <!-- Mobile Kanban Card Enhancement -->
+    <t t-name="mhrm_theme.MobileKanbanCard" owl="1">
+        <div class="o_mobile_kanban_card bento-card p-3 mb-2 cursor-pointer">
+            <!-- Card content with touch-optimized spacing -->
+            <div class="flex flex-col gap-2">
+                <!-- Header -->
+                <div class="flex items-start justify-between gap-2">
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-semibold text-sm text-white truncate">Card Title</h3>
+                        <p class="text-xs text-gray-400 mt-1">Subtitle information</p>
+                    </div>
+                    <span class="badge badge-primary">New</span>
+                </div>
+
+                <!-- Body -->
+                <div class="text-xs text-gray-300">
+                    Card content goes here with proper line height for readability
+                </div>
+
+                <!-- Footer with actions -->
+                <div class="flex items-center justify-between pt-2 border-t border-white/5">
+                    <span class="text-xs text-gray-500">2 hours ago</span>
+                    <div class="flex gap-2">
+                        <button class="btn btn-icon text-xs">👁</button>
+                        <button class="btn btn-icon text-xs">✏️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Pull to Refresh Indicator -->
+    <t t-name="mhrm_theme.PullToRefresh" owl="1">
+        <div class="o_pull_to_refresh fixed top-0 left-0 right-0 flex justify-center pt-4 z-50 pointer-events-none">
+            <div class="glass-panel px-4 py-2 rounded-full flex items-center gap-2 animate-slide-up">
+                <span class="animate-spin text-accent">↻</span>
+                <span class="text-xs text-white font-medium">Pull to refresh</span>
+            </div>
+        </div>
+    </t>
+
+    <!-- Mobile Toast Notification -->
+    <t t-name="mhrm_theme.MobileToast" owl="1">
+        <div class="o_mobile_toast fixed bottom-20 left-4 right-4 z-40 animate-slide-up">
+            <div class="glass-panel p-3 rounded-xl flex items-center gap-3 shadow-xl">
+                <span class="text-xl">ℹ️</span>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-white">Notification Title</p>
+                    <p class="text-xs text-gray-400 mt-1">Notification message goes here</p>
+                </div>
+                <button class="btn btn-icon text-gray-400">✕</button>
+            </div>
+        </div>
+    </t>
+
+    <!-- Mobile Search Overlay -->
+    <t t-name="mhrm_theme.MobileSearchOverlay" owl="1">
+        <div class="o_mobile_search_overlay fixed inset-0 bg-black/80 backdrop-blur-lg z-50 animate-fade-in">
+            <div class="flex flex-col h-full">
+                <!-- Search Header -->
+                <div class="glass-panel p-4 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <button class="btn btn-icon text-gray-400">←</button>
+                        <input type="text"
+                               placeholder="Search everything..."
+                               class="flex-1 bg-transparent border-0 text-white placeholder-gray-500 focus:outline-none"/>
+                        <button class="btn btn-icon text-gray-400">✕</button>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div class="flex-1 overflow-y-auto p-4">
+                    <!-- Recent searches -->
+                    <div class="mb-4">
+                        <h3 class="text-xs font-semibold text-gray-500 uppercase mb-2">Recent</h3>
+                        <div class="flex flex-col gap-2">
+                            <div class="glass-panel-light p-3 rounded-lg flex items-center gap-3">
+                                <span class="text-gray-400">🕐</span>
+                                <span class="text-sm text-white">Previous search item</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suggested actions -->
+                    <div>
+                        <h3 class="text-xs font-semibold text-gray-500 uppercase mb-2">Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="glass-panel-light p-3 rounded-lg text-center">
+                                <span class="text-2xl block mb-1">📝</span>
+                                <span class="text-xs text-white">New Task</span>
+                            </div>
+                            <div class="glass-panel-light p-3 rounded-lg text-center">
+                                <span class="text-2xl block mb-1">📅</span>
+                                <span class="text-xs text-white">Schedule</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Mobile Responsive Utilities CSS -->
+    <t t-name="mhrm_theme.MobileStyles">
+        <style>
+            /* Touch-optimized tap targets */
+            @media (max-width: 768px) {
+                .btn, button {
+                    min-height: 44px;
+                    min-width: 44px;
+                }
+
+                /* Prevent text selection on double-tap */
+                .o_kanban_record, .o_list_view tr {
+                    -webkit-user-select: none;
+                    user-select: none;
+                }
+
+                /* Smooth scrolling */
+                html {
+                    scroll-behavior: smooth;
+                }
+
+                /* Hide desktop-only elements */
+                .o_main_navbar .o_menu_sections {
+                    display: none;
+                }
+
+                /* Optimize form layouts */
+                .o_form_sheet {
+                    padding: 1rem !important;
+                }
+
+                /* Larger touch targets for inputs */
+                input, select, textarea {
+                    min-height: 44px;
+                    font-size: 16px; /* Prevents zoom on iOS */
+                }
+
+                /* Stack action buttons vertically */
+                .o_form_buttons_view {
+                    flex-direction: column;
+                    gap: 0.5rem;
+                }
+
+                .o_form_buttons_view > button {
+                    width: 100%;
+                }
+            }
+
+            /* Tablet optimizations */
+            @media (min-width: 768px) and (max-width: 1024px) {
+                .o_kanban_view .o_kanban_record {
+                    width: calc(50% - 1rem);
+                }
+            }
+        </style>
+    </t>
 </templates>

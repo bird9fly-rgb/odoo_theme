@@ -1,60 +1,572 @@
-/* Glassmorphism Effects */
-.o_main_navbar, .o_form_view, .modal-content, .o_content {
+// ==============================================================================
+// MHRM THEME 2026 - BACKEND STYLES
+// Production-Ready Glassmorphism & Bento UI
+// ==============================================================================
+
+// -----------------------------------------------------------------------------
+// BASE LAYOUT & BODY
+// -----------------------------------------------------------------------------
+body {
+    font-family: $font-family-base;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+    background-attachment: fixed;
+    color: $body-color;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// -----------------------------------------------------------------------------
+// GLASSMORPHISM CONTAINERS
+// -----------------------------------------------------------------------------
+.o_main_navbar,
+.o_form_view,
+.o_content,
+.o_action_manager {
     background-color: $o-view-background-color !important;
     backdrop-filter: var(--backdrop-blur);
     border: var(--glass-border);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--glass-shadow);
+    transition: all var(--transition-base);
 }
 
-/* Bento Grid Cards */
-.o_kanban_record, .card {
-    background-color: rgba(40, 40, 40, 0.6) !important;
+.o_main_navbar {
+    border-bottom: var(--glass-border) !important;
+    background: $navbar-bg !important;
+    backdrop-filter: var(--backdrop-blur-strong);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+}
+
+.modal-content,
+.modal-dialog {
+    background: $modal-bg !important;
+    backdrop-filter: var(--backdrop-blur-strong);
+    border: var(--glass-border);
+    border-radius: $border-radius-xl;
+    box-shadow: var(--shadow-2xl);
+}
+
+// -----------------------------------------------------------------------------
+// BENTO UI CARDS (Kanban & Cards)
+// -----------------------------------------------------------------------------
+.o_kanban_record,
+.card,
+.o_kanban_card,
+.o_dashboard_item {
+    background: rgba(38, 38, 38, 0.7) !important;
     border-radius: $o-card-border-radius !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
-    backdrop-filter: blur(5px);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: var(--glass-border) !important;
+    backdrop-filter: blur(8px);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+
+    // Subtle gradient overlay
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 100%);
+        opacity: 0;
+        transition: opacity var(--transition-base);
+    }
 
     &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--glass-border-hover) !important;
+
+        &::before {
+            opacity: 1;
+        }
+
+        .o_kanban_card_header {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    }
+
+    &:active {
+        transform: translateY(-2px) scale(1.005);
+    }
+
+    // Accent border on focus
+    &:focus-within {
         border-color: var(--brand-accent) !important;
+        box-shadow: 0 0 0 $focus-ring-width $focus-ring-color;
     }
 }
 
-/* Inputs */
-.o_input, .form-control {
-    background-color: rgba(0, 0, 0, 0.2) !important;
+// Kanban ghost (drag preview)
+.o_kanban_record.o_kanban_ghost {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+// -----------------------------------------------------------------------------
+// FORM INPUTS & CONTROLS
+// -----------------------------------------------------------------------------
+.o_input,
+.form-control,
+.o_field_widget input,
+.o_field_widget textarea,
+.o_field_widget select {
+    background: rgba(0, 0, 0, 0.3) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #fff !important;
-    border-radius: 8px !important;
+    color: $body-color !important;
+    border-radius: $border-radius !important;
+    transition: all var(--transition-base);
+    font-size: $font-size-sm;
+    padding: $spacing-sm $spacing-md;
+
+    &::placeholder {
+        color: $text-muted;
+        opacity: 1;
+    }
+
+    &:hover {
+        border-color: rgba(255, 255, 255, 0.15) !important;
+        background: rgba(0, 0, 0, 0.35) !important;
+    }
 
     &:focus {
-        background-color: rgba(0, 0, 0, 0.4) !important;
+        background: rgba(0, 0, 0, 0.4) !important;
         border-color: var(--brand-accent) !important;
-        box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.2) !important;
+        box-shadow: 0 0 0 $focus-ring-width $focus-ring-color;
+        outline: none;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: rgba(0, 0, 0, 0.2) !important;
     }
 }
 
-/* Buttons */
-.btn-primary {
-    background-color: var(--brand-accent) !important;
-    border-color: var(--brand-accent) !important;
+// Select dropdowns
+select.o_input,
+select.form-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23e5e5e5' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right $spacing-sm center;
+    padding-right: $spacing-xl;
+}
+
+// Checkboxes and radios
+.custom-checkbox,
+.custom-radio {
+    .custom-control-input:checked ~ .custom-control-label::before {
+        background-color: var(--brand-accent);
+        border-color: var(--brand-accent);
+        box-shadow: 0 0 8px rgba(0, 188, 212, 0.4);
+    }
+
+    .custom-control-input:focus ~ .custom-control-label::before {
+        box-shadow: 0 0 0 $focus-ring-width $focus-ring-color;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// BUTTONS (All States)
+// -----------------------------------------------------------------------------
+.btn {
+    border-radius: $btn-border-radius;
+    font-weight: $font-weight-medium;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-sm;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width var(--transition-fast), height var(--transition-fast);
+    }
+
+    &:active::before {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+.btn-primary,
+.o_form_button_save {
+    background: linear-gradient(135deg, var(--brand-accent) 0%, var(--brand-accent-dark) 100%) !important;
+    border: none !important;
     color: #000 !important;
-    font-weight: bold;
+    font-weight: $font-weight-semibold;
     box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
 
     &:hover {
-        filter: brightness(1.1);
+        filter: brightness(1.15);
         box-shadow: 0 6px 20px rgba(0, 188, 212, 0.5);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 10px rgba(0, 188, 212, 0.4);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 $focus-ring-width $focus-ring-color,
+                    0 4px 15px rgba(0, 188, 212, 0.3);
     }
 }
 
-/* Text Colors */
-.text-muted {
-    color: rgba(255, 255, 255, 0.5) !important;
+.btn-secondary,
+.o_form_button_cancel {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: var(--glass-border) !important;
+    color: $body-color !important;
+    backdrop-filter: blur(4px);
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+    }
 }
 
-/* Navbar */
-.o_main_navbar {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+.btn-danger {
+    background: linear-gradient(135deg, $color-error 0%, darken($color-error, 10%) 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+
+    &:hover {
+        filter: brightness(1.1);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    }
+}
+
+.btn-success {
+    background: linear-gradient(135deg, $color-success 0%, darken($color-success, 10%) 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+// Icon buttons
+.btn.btn-icon,
+.o_button_icon {
+    padding: $spacing-sm;
+    border-radius: $border-radius-full;
+    aspect-ratio: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: scale(1.1);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// TABLES & LIST VIEWS
+// -----------------------------------------------------------------------------
+.o_list_view,
+.table {
+    background: transparent !important;
+    border-collapse: separate;
+    border-spacing: 0 $spacing-xs;
+
+    thead {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: var(--z-sticky);
+
+        th {
+            border: none;
+            padding: $spacing-md;
+            font-weight: $font-weight-semibold;
+            text-transform: uppercase;
+            font-size: $font-size-xs;
+            letter-spacing: 0.05em;
+            color: $text-muted;
+        }
+    }
+
+    tbody {
+        tr {
+            background: rgba(38, 38, 38, 0.5);
+            border-radius: $border-radius;
+            transition: all var(--transition-base);
+
+            &:hover {
+                background: rgba(38, 38, 38, 0.8);
+                transform: scale(1.005);
+                box-shadow: var(--shadow-md);
+            }
+
+            td {
+                border: none;
+                padding: $spacing-md;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+                &:first-child {
+                    border-left: 1px solid rgba(255, 255, 255, 0.05);
+                    border-top-left-radius: $border-radius;
+                    border-bottom-left-radius: $border-radius;
+                }
+
+                &:last-child {
+                    border-right: 1px solid rgba(255, 255, 255, 0.05);
+                    border-top-right-radius: $border-radius;
+                    border-bottom-right-radius: $border-radius;
+                }
+            }
+        }
+
+        tr.o_data_row.o_selected_row {
+            background: rgba(0, 188, 212, 0.15) !important;
+            border-color: var(--brand-accent) !important;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// BADGES & LABELS
+// -----------------------------------------------------------------------------
+.badge,
+.o_tag {
+    border-radius: $border-radius-full;
+    padding: $spacing-xs $spacing-md;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-primary { background: var(--info-bg); color: $color-info-light; }
+.badge-success { background: var(--success-bg); color: $color-success-light; }
+.badge-warning { background: var(--warning-bg); color: $color-warning-light; }
+.badge-danger { background: var(--error-bg); color: $color-error-light; }
+
+// -----------------------------------------------------------------------------
+// DROPDOWNS & POPOVERS
+// -----------------------------------------------------------------------------
+.dropdown-menu,
+.o_dropdown_menu {
+    background: $dropdown-bg !important;
+    backdrop-filter: var(--backdrop-blur);
+    border: var(--glass-border);
+    border-radius: $border-radius-lg;
+    box-shadow: var(--shadow-xl);
+    padding: $spacing-sm;
+    min-width: 200px;
+
+    .dropdown-item {
+        border-radius: $border-radius;
+        padding: $spacing-sm $spacing-md;
+        transition: all var(--transition-fast);
+        color: $body-color;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--brand-accent);
+            transform: translateX(4px);
+        }
+
+        &:active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+    }
+
+    .dropdown-divider {
+        border-color: rgba(255, 255, 255, 0.1);
+        margin: $spacing-sm 0;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// TABS & NAVIGATION
+// -----------------------------------------------------------------------------
+.nav-tabs,
+.o_notebook {
+    border: none;
+    gap: $spacing-sm;
+
+    .nav-link,
+    .nav-item a {
+        border: var(--glass-border);
+        border-radius: $border-radius;
+        padding: $spacing-sm $spacing-lg;
+        color: $text-muted;
+        background: rgba(255, 255, 255, 0.03);
+        transition: all var(--transition-base);
+        margin: 0;
+
+        &:hover {
+            color: $body-color;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        &.active {
+            color: var(--brand-accent);
+            background: rgba(0, 188, 212, 0.15);
+            border-color: var(--brand-accent);
+            font-weight: $font-weight-semibold;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// ALERTS & NOTIFICATIONS
+// -----------------------------------------------------------------------------
+.alert {
+    border-radius: $border-radius-lg;
+    border: none;
+    backdrop-filter: blur(8px);
+    padding: $spacing-md $spacing-lg;
+    font-size: $font-size-sm;
+
+    &.alert-success {
+        background: var(--success-bg);
+        color: $color-success-light;
+        border-left: 3px solid $color-success;
+    }
+
+    &.alert-warning {
+        background: var(--warning-bg);
+        color: $color-warning-light;
+        border-left: 3px solid $color-warning;
+    }
+
+    &.alert-danger {
+        background: var(--error-bg);
+        color: $color-error-light;
+        border-left: 3px solid $color-error;
+    }
+
+    &.alert-info {
+        background: var(--info-bg);
+        color: $color-info-light;
+        border-left: 3px solid $color-info;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// PROGRESS BARS
+// -----------------------------------------------------------------------------
+.progress {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: $border-radius-full;
+    height: 8px;
+    overflow: hidden;
+
+    .progress-bar {
+        background: linear-gradient(90deg, var(--brand-accent) 0%, var(--brand-accent-light) 100%);
+        border-radius: $border-radius-full;
+        transition: width var(--transition-slow);
+        position: relative;
+        overflow: hidden;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+    }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+// -----------------------------------------------------------------------------
+// TEXT UTILITIES
+// -----------------------------------------------------------------------------
+.text-muted {
+    color: $text-muted !important;
+}
+
+.text-primary {
+    color: var(--brand-accent) !important;
+}
+
+// -----------------------------------------------------------------------------
+// SCROLLBARS (Webkit)
+// -----------------------------------------------------------------------------
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: $border-radius-full;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: $border-radius-full;
+    transition: background var(--transition-base);
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// LOADING STATES & SKELETONS
+// -----------------------------------------------------------------------------
+.o_loading,
+.skeleton {
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 100%);
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+    border-radius: $border-radius;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+// -----------------------------------------------------------------------------
+// RESPONSIVE UTILITIES
+// -----------------------------------------------------------------------------
+@media (max-width: $breakpoint-md) {
+    .o_form_view,
+    .o_kanban_view {
+        padding: $spacing-sm;
+    }
+
+    .btn {
+        padding: $spacing-sm $spacing-md;
+        font-size: $font-size-xs;
+    }
+
+    .card,
+    .o_kanban_record {
+        margin-bottom: $spacing-sm;
+    }
 }

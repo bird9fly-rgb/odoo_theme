@@ -1,20 +1,168 @@
-/* Bento UI: Округлення блоків */
-$border-radius: 15px;
-$o-card-border-radius: 15px;
-$btn-border-radius: 10px;
+// ==============================================================================
+// MHRM THEME 2026 - DESIGN TOKENS
+// Professional Design System with Bento UI & Glassmorphism
+// ==============================================================================
 
-/* Native Dark Mode (Стандарт 2026) */
-$body-bg: #121212; /* Глибокий темний */
-$body-color: #e0e0e0;
+// -----------------------------------------------------------------------------
+// SPACING SYSTEM (8pt grid)
+// -----------------------------------------------------------------------------
+$spacing-xs: 0.25rem;   // 4px
+$spacing-sm: 0.5rem;    // 8px
+$spacing-md: 1rem;      // 16px
+$spacing-lg: 1.5rem;    // 24px
+$spacing-xl: 2rem;      // 32px
+$spacing-2xl: 3rem;     // 48px
+$spacing-3xl: 4rem;     // 64px
 
-/* Glassmorphism: Напівпрозорість для панелей */
-$o-view-background-color: rgba(30, 30, 30, 0.7);
-$dropdown-bg: rgba(45, 45, 45, 0.85);
+// -----------------------------------------------------------------------------
+// BORDER RADIUS (Bento UI)
+// -----------------------------------------------------------------------------
+$border-radius-sm: 8px;
+$border-radius: 12px;
+$border-radius-lg: 15px;
+$border-radius-xl: 20px;
+$border-radius-full: 9999px;
 
-/* Динамічні акценти (CSS змінні для персоналізації) */
+// Odoo overrides
+$o-card-border-radius: $border-radius-lg;
+$btn-border-radius: $border-radius;
+
+// -----------------------------------------------------------------------------
+// TYPOGRAPHY SYSTEM
+// -----------------------------------------------------------------------------
+$font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+$font-family-mono: ui-monospace, "SF Mono", "Cascadia Code", "Source Code Pro", monospace;
+
+$font-size-xs: 0.75rem;     // 12px
+$font-size-sm: 0.875rem;    // 14px
+$font-size-base: 1rem;      // 16px
+$font-size-lg: 1.125rem;    // 18px
+$font-size-xl: 1.25rem;     // 20px
+$font-size-2xl: 1.5rem;     // 24px
+$font-size-3xl: 1.875rem;   // 30px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// -----------------------------------------------------------------------------
+// COLOR PALETTE (Dark Mode Native)
+// -----------------------------------------------------------------------------
+// Neutrals
+$gray-50: #fafafa;
+$gray-100: #f5f5f5;
+$gray-200: #e5e5e5;
+$gray-300: #d4d4d4;
+$gray-400: #a3a3a3;
+$gray-500: #737373;
+$gray-600: #525252;
+$gray-700: #404040;
+$gray-800: #262626;
+$gray-900: #171717;
+$gray-950: #0a0a0a;
+
+// Dark mode base
+$body-bg: #0d0d0d;          // Deep dark with subtle warmth
+$body-color: #e5e5e5;       // High contrast text
+$text-muted: rgba(255, 255, 255, 0.6);
+
+// Glassmorphism surfaces
+$o-view-background-color: rgba(26, 26, 26, 0.75);
+$dropdown-bg: rgba(38, 38, 38, 0.9);
+$modal-bg: rgba(23, 23, 23, 0.95);
+$navbar-bg: rgba(13, 13, 13, 0.8);
+
+// -----------------------------------------------------------------------------
+// BRAND COLORS & SEMANTIC COLORS
+// -----------------------------------------------------------------------------
+// Brand
+$brand-primary: #00bcd4;
+$brand-primary-light: #4dd0e1;
+$brand-primary-dark: #0097a7;
+
+// Semantic
+$color-success: #10b981;
+$color-success-light: #34d399;
+$color-warning: #f59e0b;
+$color-warning-light: #fbbf24;
+$color-error: #ef4444;
+$color-error-light: #f87171;
+$color-info: #3b82f6;
+$color-info-light: #60a5fa;
+
+// -----------------------------------------------------------------------------
+// CSS CUSTOM PROPERTIES (Runtime Theming)
+// -----------------------------------------------------------------------------
 :root {
+    // Glassmorphism effects
     --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-    --backdrop-blur: blur(10px);
-    --brand-accent: #00bcd4; /* Може бути змінено користувачем */
-    --o-community-color: #00bcd4; /* Перевизначення Odoo кольору */
+    --glass-border-hover: 1px solid rgba(255, 255, 255, 0.15);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --backdrop-blur: blur(12px);
+    --backdrop-blur-strong: blur(20px);
+
+    // Brand (customizable)
+    --brand-accent: #{$brand-primary};
+    --brand-accent-light: #{$brand-primary-light};
+    --brand-accent-dark: #{$brand-primary-dark};
+
+    // Odoo overrides
+    --o-community-color: #{$brand-primary};
+    --o-brand-primary: #{$brand-primary};
+    --o-brand-odoo: #{$brand-primary};
+
+    // Spacing
+    --space-xs: #{$spacing-xs};
+    --space-sm: #{$spacing-sm};
+    --space-md: #{$spacing-md};
+    --space-lg: #{$spacing-lg};
+    --space-xl: #{$spacing-xl};
+
+    // Shadows (layered elevation)
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+    // Transitions
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Z-index scale
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+
+    // Status colors with transparency
+    --success-bg: rgba(16, 185, 129, 0.15);
+    --warning-bg: rgba(245, 158, 11, 0.15);
+    --error-bg: rgba(239, 68, 68, 0.15);
+    --info-bg: rgba(59, 130, 246, 0.15);
 }
+
+// -----------------------------------------------------------------------------
+// ACCESSIBILITY (WCAG 2.1 AA Compliant)
+// -----------------------------------------------------------------------------
+$focus-ring-color: rgba(0, 188, 212, 0.5);
+$focus-ring-width: 3px;
+$focus-ring-offset: 2px;
+
+// -----------------------------------------------------------------------------
+// BREAKPOINTS (Mobile-First)
+// -----------------------------------------------------------------------------
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;

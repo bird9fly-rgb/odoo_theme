@@ -25,10 +25,20 @@ MHRM Theme 2026
     ],
     'assets': {
         'web.assets_backend': [
+            # SCSS Variables (must load first)
             'mhrm_theme_2026/static/src/scss/primary_variables.scss',
+
+            # Main Styles
             'mhrm_theme_2026/static/src/scss/backend_styles.scss',
+
+            # Utility Classes
             'mhrm_theme_2026/static/src/css/tailwind_custom.css',
+            'mhrm_theme_2026/static/src/css/animations.css',
+
+            # JavaScript Components
             'mhrm_theme_2026/static/src/js/components/*.js',
+
+            # XML Templates
             'mhrm_theme_2026/static/src/xml/*.xml',
         ],
     },
